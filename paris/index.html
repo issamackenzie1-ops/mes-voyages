@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Mon Paris 3D</title>
+<meta name="claude:search" content="Carte de Paris en 3D vue de trois quarts, façon maquette d’architecte blanche ou grise sur socle noir, avec îlots d’immeubles, petits monuments, Seine, ponts et parcs, sur laquelle on se balade. Chaque adresse enregistrée depuis des reels Instagram est un point : on le touche pour voir ce qu’il y a à y faire, les prix, le métro et le reel d’origine. Aussi appelée plan de Paris, carte des sorties, idées de dates.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>@font-face{font-family:Gabarito;font-weight:400;src:url(../gabarito-400.woff2) format("woff2");font-display:swap}@font-face{font-family:Gabarito;font-weight:600;src:url(../gabarito-600.woff2) format("woff2");font-display:swap}@font-face{font-family:Gabarito;font-weight:800;src:url(../gabarito-800.woff2) format("woff2");font-display:swap}</style>
+<style>
+:root{color-scheme:light;--enc:#12323c;--doux:#48666f;--pap:#fffaf0;--rou:#d3222a;--lig:#e6dcc6;--pan:430px}*{box-sizing:border-box;min-width:0}
+html,body{height:100%}body{margin:0;font:17px/1.45 Gabarito,system-ui,sans-serif;color:var(--enc);background:#e8edef;overflow:hidden}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}p{margin:0}a{color:#0b5c74}
+:focus-visible{outline:3px solid var(--enc);outline-offset:2px}
+#m{position:absolute;inset:0;touch-action:none;cursor:grab}#m:active{cursor:grabbing}#m canvas{display:block;width:100%;height:100%}.ouv #m{right:var(--pan)}
+#m button{position:absolute;left:0;top:0;border:0;background:#fff;font-weight:600;font-size:15px;line-height:1;padding:8px 11px 8px 9px;border-radius:9px;white-space:nowrap;box-shadow:0 2px 0 rgba(18,50,60,.22);display:flex;gap:6px;align-items:center}
+#m button i{width:10px;height:10px;border-radius:50%;flex:none}#m button[aria-current=true]{background:var(--rou);color:#fff}#m button.fin{opacity:.6}
+#m span{position:absolute;left:0;top:0;background:var(--enc);color:#fff;font-weight:600;font-size:13px;line-height:1;padding:6px 9px;border-radius:9px;white-space:nowrap;pointer-events:none}
+#m .cache{visibility:hidden}
+header{position:absolute;left:16px;top:14px;pointer-events:none;max-width:380px;background:rgba(255,255,255,.88);border-radius:16px;padding:10px 16px 12px;box-shadow:0 2px 0 rgba(18,50,60,.12)}h1{font-size:36px;font-weight:800}header p{margin-top:6px}
+.bt{border:0;background:#fff;border-radius:22px;min-height:44px;padding:0 16px;font-weight:600;box-shadow:0 2px 0 rgba(18,50,60,.22)}.bt[aria-pressed=true]{background:var(--enc);color:#fff}
+#bar{position:absolute;left:24px;right:24px;bottom:20px;display:flex;gap:10px;align-items:end;justify-content:center;flex-wrap:wrap;pointer-events:none}#bar>*{pointer-events:auto}.ouv #bar{right:calc(var(--pan) + 24px)}
+#fil{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;background:#fff;border-radius:18px;padding:8px;box-shadow:0 2px 0 rgba(18,50,60,.22)}
+#fil button{border:0;background:#e8f3f5;border-radius:22px;min-height:40px;padding:0 14px;font-weight:600;display:flex;gap:6px;align-items:center}#fil button i{width:10px;height:10px;border-radius:50%}#fil button[aria-pressed=true]{background:var(--enc);color:#fff}
+#fil label{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 8px;font-weight:600;font-size:15px}#fil label input{width:20px;height:20px;accent-color:var(--rou);margin:0}
+#zo{position:absolute;right:24px;top:20px;display:flex;gap:8px}.ouv #zo{right:calc(var(--pan) + 24px)}#zo .bt{width:44px;padding:0;font-size:22px}#zo .bt.txt{width:auto;padding:0 16px;font-size:16px}
+.ouv header p,.fic #bar{display:none}
+#p{position:absolute;right:0;top:0;bottom:0;width:var(--pan);background:var(--pap);overflow-y:auto;overscroll-behavior:contain}#p[hidden]{display:none}
+#fer{position:absolute;right:14px;top:14px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:22px;line-height:1;box-shadow:0 1px 6px rgba(0,0,0,.3)}
+.hau{position:sticky;top:0;height:0;z-index:4;text-align:right}
+#m button img{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none;margin:-4px 0 -4px -3px;border:2px solid var(--c,#fff)}
+.ban.ph{background-size:cover!important;background-position:center!important;padding-top:190px;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.ban{padding:70px 20px 18px;color:#fff}.ban small{display:block;font-weight:600;opacity:.92}.ban b{display:inline-block;margin-top:10px;background:rgba(255,255,255,.22);border-radius:8px;padding:3px 9px;font-size:15px}
+.co{padding:16px 20px 28px}.co h2{font-size:32px;font-weight:800}.co .adr{color:var(--doux);margin-top:4px}.co .ch{margin-top:10px;font-size:18px}
+.al{margin-top:14px;background:#ffe1c4;border-radius:12px;padding:10px 14px}.al.ok{background:#d9f0e1}
+.ong{display:flex;gap:4px;margin:18px 0 12px;background:#eee3cd;border-radius:14px;padding:4px}.ong button{flex:1;border:0;background:none;border-radius:11px;min-height:44px;padding:0 4px;font-weight:600}.ong button[aria-selected=true]{background:#fff;box-shadow:0 1px 3px rgba(18,50,60,.25)}
+ul{margin:0;padding:0;list-style:none}li{padding:10px 0;border-top:1px solid var(--lig)}li b{display:block}li small{display:block;font-size:16px;color:var(--doux)}
+.go{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.go a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;background:var(--enc);color:#fff;text-decoration:none;font-weight:600}.go a+a{background:#eee3cd;color:var(--enc)}
+.note{margin-top:18px;font-size:14px;color:var(--doux)}
+#sl{position:absolute;inset:0;background:rgba(18,50,60,.35);display:grid;place-items:center;padding:20px}#sl[hidden]{display:none}#sl>div{background:var(--pap);border-radius:18px;max-width:520px;width:100%;max-height:80vh;overflow:auto;padding:22px 22px 10px;position:relative}#sl h2{font-size:26px;font-weight:800;margin-bottom:6px}
+#load{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:22px;color:var(--enc);pointer-events:none}
+@media(max-width:760px){:root{--pan:100vw}h1{font-size:28px}header{max-width:70vw}.ouv #m{right:0}#zo{top:auto;bottom:118px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><style>@media(max-width:760px){header p{display:none}#zo{left:10px;right:10px;bottom:92px;gap:6px}#zo #pl{margin-right:auto;background:var(--enc);color:#fff}#zo .bt.txt{font-size:14px;padding:0 13px}#zp,#zm{display:none}#bar{left:0;right:0;bottom:24px}#fil{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;border-radius:0;width:100%;padding:8px 10px;scrollbar-width:none}#fil::-webkit-scrollbar{display:none}#fil>*{flex:none;white-space:nowrap}.fic #zo{display:none}}</style></head><body>
+<div id="m" aria-label="Carte de Paris en 3D"></div>
+<div id="load">Paris se construit…</div>
+<header><h1>Mon Paris</h1><p>Tous les bâtiments de Paris, à leur vraie place et à leur vraie hauteur. Touche une adresse.</p></header>
+<div id="zo"><button class="bt txt" id="pl" onclick="parent.fermeParis&&parent.fermeParis()">← Planète</button><button class="bt txt" id="th">Maquette grise</button><button class="bt txt" id="rec">Recentrer</button><button class="bt" id="zp" aria-label="Zoomer">+</button><button class="bt" id="zm" aria-label="Dézoomer">−</button></div>
+<div id="bar"><div id="fil" role="group" aria-label="Filtres"></div></div>
+<aside id="p" hidden tabindex="-1" aria-label="Fiche du lieu"></aside>
+<div id="sl" hidden role="dialog" aria-modal="true" aria-labelledby="slt"><div></div></div>
+
+<script src="../three.min.js"></script>
+<script src="lib/OrbitControls.js"></script>
+<script src="lib/earcut.min.js"></script>
+<script src="photos.js"></script>
+<script src="paris_donnees.js"></script>
+<script>
+(async()=>{try{const s=atob(window.PARIS_GZ);window.PARIS_GZ=null;const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);
+const ab=await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();window.PARIS_BIN=new Uint8Array(ab);demarre()}catch(e){document.getElementById('load').textContent='Impossible de lire les données : '+e.message}})();
+function demarre(){
+const CAT={manger:['À manger','#e8772e'],date:['Pour un date','#d3222a'],gratuit:['Gratuit','#1c7a4a'],shop:['Fripes & shopping','#3b6fb6'],sortie:['Sorties & expos','#7a4bb5'],esc:['Escapades','#0f8a8a']};
+// lieux relevés dans les reels ; r = [code du post, compte]
+const L=[
+{id:'kensho',n:'Kensho',c:['manger','date'],a:'12 rue du Faubourg-Poissonnière, 75010 Paris',q:'Paris 10e · Bonne Nouvelle',ll:[48.8707,2.3478],m:'Bonne Nouvelle (8, 9)',ch:'Sushis à volonté semi-gastronomiques, poisson ultra frais.',f:[['Goûter le riz sauté à la truffe et bœuf','Le plat qui a « mis une claque » à l’auteur du reel'],['Tester les créations du chef','Bien dosées, recettes réussies'],['Éviter le poulet à la coréenne','Un peu trop salé, et la brochette de saumon un peu sèche']],i:[['Prix','25 € à volonté le midi']],r:[['Df_90x9iQlW','pololofood']]},
+{id:'jerk',n:'Oh My Jerk',c:['manger'],a:'3 rue Eugène-Varlin, 75010 Paris',q:'Paris 10e · Gare du Nord',ll:[48.8797,2.3636],m:'Gare du Nord',ch:'Street food jamaïcaine, unique à Paris.',f:[['Prendre un menu Patty','La spécialité mise en avant dans le reel'],['Options végé','Il y en a sur la carte']],i:[['Viandes','Halal (à vérifier sur place)'],['Offre du reel','1 menu acheté = 1 offert, terminée le 27/11']],r:[['Df-f1vqN0aO','panameafaim']]},
+{id:'president',n:'Le Président',c:['manger','date'],a:'120 rue du Faubourg-du-Temple, 75011 Paris',q:'Paris 11e · Belleville',ll:[48.8713,2.3747],m:'Belleville (2, 11)',ch:'Institution cachée de Belleville depuis 1986 : le meilleur de la gastronomie chinoise.',f:[['Dîner à plusieurs pour partager','Plats entre 20 et 30 € en moyenne'],['Formule du midi en semaine','19, 22 ou 25 €']],i:[['Menus','38 € ou 98 €'],['Végé','Options veggie']],r:[['DX4kqLXMm-4','paname_in_my_belly']]},
+{id:'niemeyer',n:'Espace Niemeyer',c:['gratuit','sortie','date'],a:'2 place du Colonel-Fabien, 75019 Paris',q:'Paris 19e · Colonel Fabien',ll:[48.8778,2.3707],m:'Colonel Fabien (2)',ch:'L’ancien siège du Parti communiste, signé Oscar Niemeyer en 1968, qu’on visite grâce aux expos.',f:[['Voir l’expo du moment','Gratuite, sans conditions ni réservation'],['Visiter l’architecture','La coupole et le hall de Niemeyer']],i:[['Ouvert','Du mardi au samedi'],['Expo Utopia (reel)','Terminée le 20 septembre']],r:[['DdDuFoDiNQx','puzzlingaze'],['Dcq6tY_ohSS','la.conciergerie.du.vintage']]},
+{id:'maille',n:'Boutique Maille',c:['shop'],a:'6 place de la Madeleine, 75008 Paris',q:'Paris 8e · Madeleine',ll:[48.8702,2.3247],m:'Madeleine (8, 12, 14)',ch:'La boutique de la moutarderie Maille.',f:[['Goûter les moutardes à la pompe','Et repartir avec un pot rempli sur place'],['Fouiller les vinaigres','Et les associations surprenantes']],i:[],r:[['DcyQW6pg7pQ','maisonmaille']]},
+{id:'hermes',n:'Pop-up Hermès',c:['gratuit','date'],a:'24 rue du Faubourg-Saint-Honoré, 75008 Paris',q:'Paris 8e · Concorde',ll:[48.8697,2.3206],m:'Concorde (1, 8, 12)',ch:'Pop-up 100 % gratuit de Noël chez Hermès.',fin:'2027-01-02',f:[['Jouer pour gagner des stickers','Machine à pince, carottes cachées, jeu d’adresse'],['Faire un atelier créatif','Porte-clés ou déco de Noël personnalisée, en petits groupes'],['Envoyer une carte postale','Timbre fourni, ils la postent pour toi'],['Boissons et gourmandises','Offertes']],i:[['Jusqu’au','2 janvier 2027'],['Conseil','Prévoir un peu d’attente pour les ateliers']],r:[['DhIWHZYN0F1','stephanning']]},
+{id:'maresquier',n:'Le Maresquier',c:['date','manger'],a:'12 place Saint-Augustin, 75008 Paris',q:'Paris 8e · Saint-Augustin',ll:[48.8757,2.3207],m:'Saint-Augustin (9)',ch:'Brasserie chic pour un dîner en musique jazz.',f:[['Dîner aux chandelles avec du jazz','C’est l’ambiance du reel'],['Rester après le dîner','Le soir, le lieu devient le club Monsieur Morton']],i:[['Adresse','Trouvée en ligne, le reel dit seulement « Paris 8 »']],r:[['DfcsBWXoEjN','punktfam']]},
+{id:'onyx',n:'Onyx',c:['date','manger'],a:'71 rue de Provence, 75009 Paris',q:'Paris 9e · Grands Magasins',ll:[48.8744,2.3338],m:'Chaussée d’Antin (7, 9)',ch:'« La brasserie la plus chic de Paris », à deux pas des Grands Magasins.',f:[['Déjeuner en formule','35 € entrée + plat ou plat + dessert, 42 € les trois'],['Menu carte blanche le soir','95 €, en 5 étapes']],i:[],r:[['C-KOVJxA-ca','parisimmersif']]},
+{id:'gloria',n:'Gloria Osteria',c:['date','manger'],a:'41 rue de Lille, 75007 Paris',q:'Paris 7e · Orsay',ll:[48.8584,2.3286],m:'Rue du Bac (12) · Solférino',ch:'Italien Big Mamma au décor de villa vénitienne : l’adresse romantique du reel.',f:[['Dîner en tête-à-tête','« Perfect ambience, food & interior »'],['Admirer la déco','Lustres de Murano, bar en marbre, jardin d’hiver']],i:[['Adresse','Trouvée en ligne, le reel dit seulement « Paris »']],r:[['DbOFPdRz9wp','nnataliasun']]},
+{id:'beef',n:'Le Beef Marais',c:['manger'],a:'33 rue des Rosiers, 75004 Paris',q:'Paris 4e · Marais',ll:[48.8572,2.3591],m:'Saint-Paul (1)',ch:'De la viande à volonté en plein Marais.',f:[['Prendre la formule à volonté','Entre 35 et 49 €'],['Entrecôte et burger','Halal (à vérifier sur place)']],i:[],r:[['DbLmR24N5oG','panameafaim']]},
+{id:'banquet',n:'Envie le Banquet',c:['manger','date'],a:'148 rue du Temple, 75003 Paris',q:'Paris 3e · Arts et Métiers',ll:[48.8656,2.3567],m:'Arts et Métiers (3, 11)',ch:'Un buffet à volonté, mais qualitatif.',f:[['Réserver avant','Très fortement conseillé'],['Option végétarienne','Disponible']],i:[['Prix','37 € le midi · 54 ou 59 € le soir']],r:[['DT0wSZLDAhu','chloeledetour']]},
+{id:'navigli',n:'Navigli',c:['manger'],a:'52 rue d’Enghien, 75010 Paris',q:'Paris 10e · Bonne Nouvelle',ll:[48.8727,2.3528],m:'Bonne Nouvelle · Strasbourg-Saint-Denis',ch:'Italien à volonté, pâtes et focaccia faites maison.',f:[['Prendre la formule','Tout le buffet + un plat à la carte'],['Pâtes à la truffe','Le plat montré dans le reel']],i:[['Prix','21,50 € le midi · 26,50 € le soir et le week-end'],['Adresse','Trouvée en ligne']],r:[['DJUfVJwtBwK','hunterfood.fr']]},
+{id:'brady',n:'Passage Brady',c:['shop','manger'],a:'46 rue du Faubourg-Saint-Denis, 75010 Paris',q:'Paris 10e · Strasbourg-Saint-Denis',ll:[48.8713,2.3547],m:'Strasbourg-Saint-Denis (4, 8, 9)',ch:'Le quartier Strasbourg-Saint-Denis / Château d’Eau, loin des clichés.',f:[['Le passage Brady','Le « petit Inde » de Paris'],['Fripes chez Article importé','Paris 10e'],['Motsuya et Asian Silks','Autres adresses du quartier citées']],i:[],r:[['DWHUBrijGim','nouveaupantalon']]},
+{id:'amelot',n:'143 rue Amelot',c:['date'],a:'143 rue Amelot, 75011 Paris',q:'Paris 11e · Filles du Calvaire',ll:[48.8655,2.3668],m:'Filles du Calvaire (8)',ch:'« Cette pépite mérite d’être connue » : le reel ne dit que l’adresse.',f:[['Regarder le reel pour savoir quoi','Il n’y a que l’adresse dans la légende']],i:[],r:[['DH9JLsMgSQ1','france_patriot']]},
+{id:'bmk',n:'Folie BMK',c:['manger'],a:'40 rue Jean-Pierre-Timbaud, 75011 Paris',q:'Paris 11e · Parmentier',ll:[48.8668,2.3722],m:'Parmentier (3)',ch:'Cuisines africaines, le 2e resto de Paris-Bamako.',f:[['Tester la nouvelle carte','Plats entre 13 et 25 €'],['Midi en formule','Entrée + plat + dessert à 20 ou 23 €']],i:[['Végé','Presque tous les plats existent en végé']],r:[['DT4zSJ0DCu1','paname_in_my_belly']]},
+{id:'salto',n:'SaltoBar',c:['manger','date'],a:'11 rue Camille-Crespin-du-Gast, 75011 Paris',q:'Paris 11e · Ménilmontant',ll:[48.8664,2.3829],m:'Ménilmontant (2)',ch:'Le premier restaurant de Diego Alary : cuisine entre Espagne et Portugal.',f:[['Goûter les gambas rojas','Dénichées au large des côtes espagnoles'],['Regarder les azulejos','Ramenés de Lisbonne pour la cuisine']],i:[['Adresse','Trouvée en ligne']],r:[['DUgYxtbjUEu','diegoalary']]},
+{id:'ramen',n:'Gaijin Ramen Lab',c:['manger','date'],a:'7 rue Boulle, 75011 Paris',q:'Paris 11e · Bastille',ll:[48.8566,2.3713],m:'Bréguet-Sabin (5) · Chemin Vert',ch:'« Meilleur ramen de Paris, vraiment ».',f:[['Le Tori spécial','17,50 €'],['Les gyozas maison','6 €, bien chargés'],['L’autre adresse','40 rue Jean-Baptiste-Pigalle, Paris 9e']],i:[],r:[['DZ-fgeRgNZw','povrocks']]},
+{id:'kasumi',n:'Kasumi',c:['manger','date'],a:'38 rue Balard, 75015 Paris',q:'Paris 15e · Javel',ll:[48.8410,2.2786],m:'Javel (10) · Balard',ch:'Japonais semi-gastronomique à volonté, 110 plats sur tablette.',f:[['Enchaîner les tours','14 plats par tour, 7 tours maximum'],['Venir le midi en semaine','Moins cher']],i:[['Prix','24,90 € du mardi au vendredi midi · 39,90 € le soir et le week-end'],['Végé','Options veggies']],r:[['DH8sPz9oZA2','paname_in_my_belly']]},
+{id:'andia',n:'Andia',c:['date','manger'],a:'19 chaussée de la Muette, 75016 Paris',q:'Paris 16e · La Muette',ll:[48.8582,2.2735],m:'La Muette (9)',ch:'Une jungle intérieure en plein Paris, cuisine fusion latino-asiatique.',f:[['Dîner sous les feuillages','Ambiance tropicale et confidentielle']],i:[['Budget','Environ 40 à 60 € par personne']],r:[['DT0kJRpDN5_','le_couteau']]},
+{id:'guimet',n:'Maison Guimet',c:['sortie','date'],a:'19 avenue d’Iéna, 75116 Paris',q:'Paris 16e · Iéna',ll:[48.8653,2.2946],m:'Iéna (9)',ch:'Hôtel particulier rénové qui cache un pavillon des thés offert par le Japon.',f:[['Trouver le pavillon des thés','Un havre de paix en plein Paris'],['Art asiatique','Collections du musée Guimet']],i:[['Dans le reel','Ouverture spéciale pour la Nuit des musées']],r:[['DYpwcuzs_wk','cultimedia_']]},
+{id:'habits16',n:'Habits 16',c:['shop'],a:'69 rue Boissière, 75016 Paris',q:'Paris 16e · Boissière',ll:[48.8679,2.2877],m:'Boissière (6)',ch:'Friperie associative du 16e.',f:[['Chiner des fringues','Friperie d’association, petits prix']],i:[],r:[['DWOb3cyjM3v','jbaptistebc']]},
+{id:'maxfrip',n:'Maxfrip Grenelle',c:['shop'],a:'94 boulevard de Grenelle, 75015 Paris',q:'Paris 15e · La Motte-Picquet',ll:[48.8494,2.2979],m:'La Motte-Picquet-Grenelle',ch:'Friperie vintage ouverte tous les jours.',f:[['Fouiller le vintage','Y2K, vêtements, accessoires'],['L’autre boutique','31 rue Vergniaud, Paris 13e']],i:[['Horaires','10 h – 20 h, 7 jours sur 7']],r:[['DQbropODQoS','maxfrip888']]},
+{id:'maxfrip13',n:'Maxfrip Vergniaud',c:['shop'],a:'31 rue Vergniaud, 75013 Paris',q:'Paris 13e · Glacière',ll:[48.8288,2.3478],m:'Glacière (6)',ch:'La deuxième boutique Maxfrip.',f:[['Fouiller le vintage','Même concept qu’à Grenelle']],i:[['Horaires','10 h – 20 h, 7 jours sur 7']],r:[['DQbropODQoS','maxfrip888']]},
+{id:'emmaus',n:'Emmaüs Défi Riquet',c:['shop'],a:'36 rue Riquet, 75019 Paris',q:'Paris 19e · Riquet',ll:[48.8893,2.3717],m:'Riquet (7)',ch:'Grande boutique Emmaüs : déco, meubles et fringues.',f:[['Chiner de la déco','Et des vêtements']],i:[],r:[['DUX19boDXPI','claracstle']]},
+{id:'puces',n:'Puces de Saint-Ouen',c:['shop','date'],a:'Rue des Rosiers, 93400 Saint-Ouen',q:'Saint-Ouen · Porte de Clignancourt',ll:[48.9017,2.3427],m:'Porte de Clignancourt (4) · Garibaldi',ch:'Les adresses préférées d’@helene.decie aux puces.',f:[['Suivre son parcours','Toutes ses adresses sont dans la vidéo']],i:[],r:[['DTsRgX9DPRy','helene.decie']]},
+{id:'hasard',n:'Le Hasard Ludique',c:['sortie','date'],a:'128 avenue de Saint-Ouen, 75018 Paris',q:'Paris 18e · Porte de Saint-Ouen',ll:[48.8955,2.3279],m:'Porte de Saint-Ouen (13)',ch:'Tiers-lieu dans une ancienne gare de la Petite Ceinture : concerts, fêtes, ateliers.',f:[['Guetter les open-airs','Sur les rails de la Petite Ceinture'],['Soirées club dans la gare','Jusqu’à 4 h 30']],i:[['Dans le reel','La fête des 9 ans du 25 avril est terminée']],r:[['DXJbg3sjOph','culturel_paris']]},
+{id:'moir',n:'MOIR · TOI',c:['date','sortie'],a:'17 boulevard Saint-Jacques, 75014 Paris',q:'Paris 14e · Glacière',ll:[48.8331,2.3408],m:'Glacière (6) · Denfert-Rochereau (4)',ch:'Parcours immersif de 8 salles : hologrammes, illusions, art et technologie.',f:[['Créer ton « Aura »','Chaque choix change ton parcours'],['Y aller à deux','Environ 90 minutes']],i:[['Prix','À partir de 20 €, réservation en ligne'],['Horaires','Selon la saison, voir le site']],r:[['DT22jsKANUB','khanhexplores']]},
+{id:'aura',n:'Aura Film',c:['date'],a:'45 rue Sainte-Anne, 75001 Paris',q:'Paris 1er · Pyramides',ll:[48.8671,2.3361],m:'Pyramides (7, 14)',ch:'« Une chouette acti à faire à Paris entre potes ».',f:[['Regarder le reel pour l’activité','La légende ne donne que l’adresse']],i:[],r:[['DVlBe0tjMW9','suchagirl']]},
+{id:'barfleuri',n:'Bar Fleuri',c:['date','manger'],a:'1 rue du Plateau, 75019 Paris',q:'Paris 19e · Buttes-Chaumont',ll:[48.8773,2.3833],m:'Buttes-Chaumont (7bis)',ch:'Le fabuleux bar de quartier, à côté des Buttes-Chaumont.',f:[['Boire un verre en terrasse','Addition du reel : 14,31 €'],['Enchaîner avec les Buttes-Chaumont','Juste à côté']],i:[],r:[['DT8QvM5AFY8','theovoyageurgourmand']]},
+{id:'fujikina',n:'Fujikina',c:['sortie'],a:'Palais Brongniart, place de la Bourse, 75002 Paris',q:'Paris 2e · Bourse',ll:[48.8690,2.3412],m:'Bourse (3)',ch:'Festival photo de Fujifilm pour le bicentenaire de la photo.',fin:'2026-09-06',f:[['Expos Magnum','Archives couleur et « Youth »'],['Masterclasses et prêts de matériel','']],i:[['Dates','4, 5 et 6 septembre 2026']],r:[['DcdlpLXCr5P','spot.fr']]},
+{id:'joinville',n:'Baignade de Joinville',c:['esc','date'],a:'2 quai Gabriel-Péri, 94340 Joinville-le-Pont',q:'Joinville-le-Pont · bord de Marne',ll:[48.8197,2.4712],m:'RER A Joinville-le-Pont',ch:'Zone de baignade naturelle en bord de Marne, à 20 minutes de Paris.',f:[['Se baigner dans la Marne','Transats, snack, tables'],['Réserver avant','Sur marneboisplages.fr ou l’appli « À la plage »']],i:[['Prix','8 € (3 € pour le territoire), gratuit pour les moins de 4 ans'],['Quand','L’été, tous les jours de 10 h à 1 h']],r:[['DZ5RQftt_lu','leparisfoodalex']]},
+{id:'kahn',n:'Musée Albert-Kahn',c:['esc','sortie','date'],a:'2 rue du Port, 92100 Boulogne-Billancourt',q:'Boulogne-Billancourt',ll:[48.8418,2.2300],m:'Boulogne-Pont de Saint-Cloud (10)',ch:'Musée de Kengo Kuma et jardins du monde entier : Japon, Angleterre, Vosges…',f:[['Se balader dans les jardins','Un tour du monde en un seul lieu'],['Voir l’architecture de Kengo Kuma','Bois, transparence et lumière']],i:[],r:[['DT2WoruiHE8','minute.archi']]}
+];
+// trop loin pour la carte : panneaux au bord
+const LOIN=[
+{id:'crecy',n:'Canoë à Crécy-la-Chapelle',c:['esc','date'],a:'Parking de Villiers, avenue de Villiers, 77580 Crécy-la-Chapelle',q:'Seine-et-Marne · à moins d’1 h',ll:[48.8580,2.9050],m:'Gare de Crécy-la-Chapelle',ch:'Balade en canoë sur le Grand Morin.',f:[['Louer un canoë chez Loc’Adventure','25 € par personne pour 1 h 30'],['Pique-niquer','Snack sur place'],['Réserver','Conseillé']],i:[],r:[['DXu1uSijJKi','chloeledetour'],['DZo0BzRsg_T','icivick']]},
+{id:'chevreuse',n:'Petite Venise des Yvelines',c:['esc','date'],a:'Saint-Rémy-lès-Chevreuse, 78470',q:'Vallée de Chevreuse · RER B',ll:[48.7060,2.0710],m:'RER B Saint-Rémy-lès-Chevreuse',ch:'Escapade d’une journée dans la vallée de Chevreuse.',f:[['Prendre le RER B jusqu’au terminus','Saint-Rémy-lès-Chevreuse'],['Se balader le long de l’eau','La « Petite Venise »']],i:[],r:[['DWeCSeoDKeh','anandaimaniar']]}
+];
+const SANS=[['Friperies les moins chères','Le Relais (20e), Bis boutique solidaire (18e), Article importé (10e), Adjace (1er)','DXziWKrsOlH','nouveaupantalon'],['Pop-up Fleurever','Bouquets éternels, du 13 au 22 novembre (terminé)','DfrG7qtIaH-','luandcie_'],['Smiski Matcha Café','Chez Creamy Daily, du 19 au 21 septembre (terminé)','DOx5mNkjHZL','fioko.shop'],['Brocante Paris','Pas d’adresse dans le reel','Dc9g4zOIQ_j','leaudora'],['Soirées du mardi','Alfred Chatillon, pas d’adresse','DXMEXVUBO-Y','alfredchatillon'],['Spot gratuit DJ et expo','Le lieu n’est pas dans la légende','DXCdedxElHm','leo_visites'],['On sort où ce mois-ci','Agenda Konbini','DdMGMySjXhN','konbini'],['Sushi battleship','Idée de date à faire à la maison','DTZN0A3DNNa','nyah.l']];
+
+const $=s=>document.querySelector(s),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const today=new Date(),ymd=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
+const fini=p=>p.fin&&p.fin<ymd;
+// projection : 1 unité = 100 m, Notre-Dame au centre
+const X=lo=>(lo-2.3488)*73244,Z=la=>-(la-48.8566)*111132,P=(la,lo)=>[X(lo),Z(la)];
+let st={f:'tout',cache:true,sel:null,tab:'faire',th:'blanche'};try{Object.assign(st,JSON.parse(localStorage.getItem('monparis')||'{}'),{sel:null})}catch(e){}
+const garde=()=>{try{localStorage.setItem('monparis',JSON.stringify({f:st.f,cache:st.cache,th:st.th}))}catch(e){}};
+
+// ---------- scène : Paris réel (Volumes bâtis, Ville de Paris, ODbL) ----------
+const T=THREE,box=$('#m'),R=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance',logarithmicDepthBuffer:true});R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;box.appendChild(R.domElement);
+const S=new T.Scene(),C=new T.PerspectiveCamera(32,1,8,90000);
+const TH={blanche:{bat:'#f3f2ee',route:'#8d9195',trot:'#d2d2ce',parc:'#7ba35a',eau:'#3f6f9f',socle:'#1b1d20',bord:'#2a2d31',mon:'#ffffff',fond:'#e6ebee'},
+ grise:{bat:'#8f98a2',route:'#e6c29f',trot:'#f2dcc5',parc:'#8db373',eau:'#8db2dd',socle:'#3a3f45',bord:'#4a5057',mon:'#a6aeb7',fond:'#eceae6'}};
+const MT={};Object.keys(TH.blanche).forEach(k=>MT[k]=new T.MeshLambertMaterial({color:TH.blanche[k]}));
+MT.bat=new T.MeshStandardMaterial({color:'#f3f2ee',roughness:.92,metalness:0,flatShading:true,side:T.DoubleSide});
+// ombre douce au pied des immeubles (comme une occlusion ambiante)
+MT.bat.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying float vH;').replace('#include <begin_vertex>','#include <begin_vertex>\nvH=position.y*.5;');
+ s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying float vH;').replace('vec4 diffuseColor = vec4( diffuse, opacity );','vec4 diffuseColor = vec4( diffuse*mix(.6,1.,smoothstep(0.,22.,vH)), opacity );')};
+const hemi=new T.HemisphereLight('#ffffff','#a3a9ae',.55);S.add(hemi);
+const sun=new T.DirectionalLight('#fff6e8',.95);sun.position.set(-5000,9000,6000);sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);Object.assign(sun.shadow.camera,{left:-9000,right:9000,top:7000,bottom:-7000,near:100,far:30000});sun.shadow.bias=-.0002;sun.shadow.normalBias=1.5;S.add(sun);S.add(sun.target);
+S.fog=new T.Fog('#e6ebee',16000,42000);
+const M=(c,o={})=>new T.MeshLambertMaterial({color:c,...o}),mats={},mat=c=>MT[c]||mats[c]||(mats[c]=M(c));
+const add=(g,m,x=0,y=0,z=0,p=S)=>{const o=new T.Mesh(g,typeof m==='string'?mat(m):m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+// projection : mètres, Notre-Dame au centre, nord vers -z
+
+const W=16000,H=12500;
+
+// lecture du fichier de données
+const bin=window.PARIS_BIN;window.PARIS_BIN=null;
+const dv=new DataView(bin.buffer);
+function lis(o){const nb=dv.getUint32(o+4,true),rec=[];o+=8;for(let k=0;k<nb;k++){const a=bin[o],b=bin[o+1],nr=bin[o+2];o+=3;const rings=[];for(let r=0;r<nr;r++){const n=dv.getUint16(o,true);o+=2;const a=new Int16Array(n*2);let x=0,y=0;for(let j=0;j<n;j++){x=(x+dv.getInt16(o,true))<<16>>16;y=(y+dv.getInt16(o+2,true))<<16>>16;a[2*j]=x;a[2*j+1]=y;o+=4}rings.push(a)}rec.push([a,b,rings])}return[rec,o]}
+const[BAT,fin1]=lis(0),[SOL]=lis(fin1);
+
+// sol : arrondissements (chaussée), trottoirs, terre-pleins, parcs, eau
+const solMesh=(tag,y,m,ombre=true)=>{const pos=[],idx=[];let base=0;SOL.forEach(([t,,rings])=>{if(t!==tag)return;const flatc=[],holes=[];rings.forEach((r,i)=>{if(i)holes.push(flatc.length/2);for(let j=0;j<r.length;j++)flatc.push(r[j]*.5)});const tri=earcut(flatc,holes,2);for(let j=0;j<flatc.length;j+=2)pos.push(flatc[j],y,-flatc[j+1]);tri.forEach(i=>idx.push(base+i));base+=flatc.length/2});
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();const o=new T.Mesh(g,MT[m]);o.receiveShadow=ombre;MT[m].side=T.DoubleSide;S.add(o);return o};
+// socle : la ville posée sur un bloc sombre
+{const s=new T.Shape(),r=1200;s.moveTo(-W+r,-H);s.lineTo(W-r,-H);s.quadraticCurveTo(W,-H,W,-H+r);s.lineTo(W,H-r);s.quadraticCurveTo(W,H,W-r,H);s.lineTo(-W+r,H);s.quadraticCurveTo(-W,H,-W,H-r);s.lineTo(-W,-H+r);s.quadraticCurveTo(-W,-H,-W+r,-H);
+ const g=new T.ExtrudeGeometry(s,{depth:600,bevelEnabled:false});g.rotateX(-Math.PI/2);const o=add(g,'socle',0,-603,0);o.castShadow=false}
+SOL.filter(([t])=>t===5).forEach(([,,rings])=>{const r=rings[0],sh=new T.Shape();for(let j=0;j<r.length;j+=2)j?sh.lineTo(r[j]*.5,r[j+1]*.5):sh.moveTo(r[j]*.5,r[j+1]*.5);const g=new T.ExtrudeGeometry(sh,{depth:60,bevelEnabled:false});g.rotateX(-Math.PI/2);const o=add(g,'bord',0,-62,0);o.castShadow=false});
+[solMesh(5,0,'route'),solMesh(3,.6,'trot'),solMesh(6,.7,'trot'),solMesh(2,.9,'parc'),solMesh(1,1.2,'eau',false)].forEach((o,i)=>{o.renderOrder=-10+i;o.material.polygonOffset=true;o.material.polygonOffsetFactor=-1-i;o.material.polygonOffsetUnits=-4-4*i});
+
+// immeubles : chaque volume extrudé à sa hauteur (étages × 3,1 m), en paquets de 65 000 sommets
+const etage=f=>f===255?7:(f+1)*3.1;
+const meshes=[];let P0,I0,nv=0,ni=0;const neuf=()=>{P0=new Int16Array(65535*3);I0=new Uint16Array(400000);nv=0;ni=0};
+const vide=()=>{if(!nv)return;const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(P0.slice(0,nv*3),3));g.setIndex(new T.BufferAttribute(I0.slice(0,ni),1));g.computeBoundingSphere();g.computeBoundingBox();const o=new T.Mesh(g,MT.bat);o.scale.set(.5,.5,.5);o.castShadow=o.receiveShadow=true;S.add(o);meshes.push(o)};
+neuf();
+function volume([fl,,rings]){const h=Math.round(etage(fl)*2);let n=0;rings.forEach(r=>n+=r.length/2);if(n<3||2*n>65535)return;if(nv+2*n>65535||ni+n*9+30>I0.length){vide();neuf()}
+ const v0=nv,flatc=[],holes=[];let k=0;
+ rings.forEach((r,ri)=>{if(ri)holes.push(k);const m=r.length/2,b=nv;for(let j=0;j<m;j++){const x=r[2*j],y=r[2*j+1];P0[nv*3]=x;P0[nv*3+1]=0;P0[nv*3+2]=-y;P0[nv*3+3]=x;P0[nv*3+4]=h;P0[nv*3+5]=-y;nv+=2;flatc.push(x,y);k++}
+  for(let j=0;j<m;j++){const a=b+2*j,c=b+2*((j+1)%m);I0[ni++]=a;I0[ni++]=c;I0[ni++]=c+1;I0[ni++]=a;I0[ni++]=c+1;I0[ni++]=a+1}});
+ const tri=earcut(flatc,holes,2);for(const t of tri)I0[ni++]=v0+2*t+1}
+let iB=0;function construit(fini){const t0=performance.now();while(iB<BAT.length&&performance.now()-t0<40)volume(BAT[iB++]);$('#load').textContent='Paris se construit… '+Math.round(iB/BAT.length*100)+' %';if(iB<BAT.length)setTimeout(()=>construit(fini),0);else{vide();fini()}}
+
+// tour Eiffel (le tissu métallique n'est pas dans les volumes bâtis), à l'échelle : 330 m
+const MON=[];
+{const[x,z]=P(48.8584,2.2945),g=new T.Group();g.position.set(x,1,z);g.rotation.y=-.75;
+ const B=(w,h,d,y)=>add(new T.BoxGeometry(w,h,d),'mon',0,y+h/2,0,g);
+ const barre=(a,b,t)=>{const A=new T.Vector3(...a),Bv=new T.Vector3(...b),o=add(new T.BoxGeometry(t,A.distanceTo(Bv),t),'mon',0,0,0,g);o.position.copy(A).add(Bv).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),Bv.clone().sub(A).normalize())};
+ [[1,1],[1,-1],[-1,1],[-1,-1]].forEach(([a,b])=>{barre([a*57,0,b*57],[a*27,57,b*27],15);barre([a*27,62,b*27],[a*13,115,b*13],9)});
+ for(let k=0;k<4;k++){const o=add(new T.TorusGeometry(35,3.5,6,20,Math.PI),'mon',0,0,0,g);o.position.set([0,44,0,-44][k],22,[44,0,-44,0][k]);o.rotation.y=k%2?Math.PI/2:0}
+ B(78,9,78,57);B(38,7,38,115);add(new T.CylinderGeometry(4,15,155,4),'mon',0,199,0,g).rotation.y=Math.PI/4;B(13,10,13,276);add(new T.CylinderGeometry(.8,2.4,45,6),'mon',0,308,0,g);
+ S.add(g);MON.push({n:'Tour Eiffel',x,z,h:330})}
+[['Louvre',48.8608,2.3376,35],['Arc de Triomphe',48.8738,2.2950,60],['Notre-Dame',48.8530,2.3499,75],['Sacré-Cœur',48.8867,2.3431,130],['Tour Montparnasse',48.8421,2.3219,215],['Panthéon',48.8462,2.3464,85],['Invalides',48.8550,2.3125,110],['Opéra Garnier',48.8720,2.3316,60],['Centre Pompidou',48.8607,2.3522,45],['Bibliothèque F.-Mitterrand',48.8337,2.3765,90]].forEach(([n,la,lo,h])=>{const[x,z]=P(la,lo);MON.push({n,x,z,h})});
+
+const theme=k=>{st.th=k;const t=TH[k];Object.keys(t).forEach(c=>MT[c]&&MT[c].color.set(t[c]));S.fog.color.set(t.fond);R.setClearColor(t.fond);document.body.style.background=t.fond;$('#th').textContent=k==='blanche'?'Maquette grise':'Maquette blanche';garde()};
+
+// épingles
+const pinG=new T.SphereGeometry(16,18,12),stickG=new T.CylinderGeometry(2.5,2.5,150,6),PINS=[];
+const tous=[...L];
+L.forEach(p=>{const[x,z]=P(...p.ll),g=new T.Group();g.position.set(x,1,z);add(stickG,'#ffffff',0,75,0,g);const b=add(pinG,M(CAT[p.c[0]][1]),0,170,0,g);b.userData.id=p.id;S.add(g);p.x=x;p.z=z;p.o=g;p.b=b;PINS.push(b)});
+// panneaux pour les escapades lointaines
+LOIN.forEach(p=>{const dx=X(p.ll[1]),dz=Z(p.ll[0]),k=Math.min((W-900)/Math.abs(dx),(H-900)/Math.abs(dz),1),x=dx*k,z=dz*k,g=new T.Group();g.position.set(x,1,z);add(new T.CylinderGeometry(5,5,200),'#7a5d43',0,100,0,g);const pa=add(new T.BoxGeometry(160,60,10),'#fff',0,195,0,g);pa.rotation.y=-Math.atan2(dz,dx);const b=add(pinG,M(CAT.esc[1]),0,260,0,g);b.userData.id=p.id;S.add(g);p.x=x;p.z=z;p.o=g;p.b=b;p.loin=k<1?Math.round(Math.hypot(dx,dz)/1000)+' km':'';PINS.push(b);tous.push(p)});
+
+// étiquettes HTML
+const lab=tous.map(p=>{const e=document.createElement('button');const ph=(window.PHOTOS||{})[p.id];e.innerHTML=`${ph?`<img alt="" src="${ph}" style="--c:${CAT[p.c[0]][1]}">`:`<i style="background:${CAT[p.c[0]][1]}"></i>`}${E(p.n)}${p.loin?' · '+E(p.loin):''}`;e.onclick=()=>ouvre(p.id);box.appendChild(e);return e});
+const mlab=MON.map(m=>{const e=document.createElement('span');e.textContent=m.n;box.appendChild(e);return e});
+const visible=p=>(st.f==='tout'||p.c.includes(st.f))&&!(st.cache&&fini(p));
+
+// caméra et contrôles
+const ctl=new T.MapControls(C,R.domElement);ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.screenSpacePanning=false;ctl.minDistance=150;ctl.maxDistance=32000;ctl.minPolarAngle=.25;ctl.maxPolarAngle=1.25;ctl.zoomSpeed=1.2;
+const vue=()=>{C.position.set(-1500,9500,12500);ctl.target.set(-600,0,-300);ctl.update()};vue();
+const lim=new T.Vector3();ctl.addEventListener('change',()=>{lim.copy(ctl.target).clamp(new T.Vector3(-W+500,0,-H+500),new T.Vector3(W-500,0,H-500));if(!lim.equals(ctl.target)){const d=lim.clone().sub(ctl.target);ctl.target.add(d);C.position.add(d)}});
+$('#rec').onclick=vue;const zoom=k=>{const d=C.position.clone().sub(ctl.target).multiplyScalar(k);if(d.length()>ctl.minDistance&&d.length()<ctl.maxDistance)C.position.copy(ctl.target).add(d)};$('#zp').onclick=()=>zoom(.7);$('#zm').onclick=()=>zoom(1.4);
+const ray=new T.Raycaster(),ptr=new T.Vector2();let down=null;
+R.domElement.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
+R.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return;const r=R.domElement.getBoundingClientRect();ptr.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ptr,C);const h=ray.intersectObjects(PINS.filter(b=>b.parent.visible))[0];if(h)ouvre(h.object.userData.id)});
+
+// filtres
+const fil=$('#fil');const nb=k=>tous.filter(p=>(k==='tout'||p.c.includes(k))&&!(st.cache&&fini(p))).length;
+const filtres=()=>{fil.innerHTML=[['tout','Tout',null],...Object.entries(CAT).map(([k,[n,c]])=>[k,n,c])].map(([k,n,c])=>`<button data-f="${k}" aria-pressed="${st.f===k}">${c?`<i style="background:${c}"></i>`:''}${n} · ${nb(k)}</button>`).join('')+`<label><input type="checkbox" id="cf" ${st.cache?'checked':''}>Masquer ce qui est terminé</label><button data-s="1">Sans adresse · ${SANS.length}</button>`;
+ fil.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{st.f=b.dataset.f;garde();filtres()});$('#cf').onchange=e=>{st.cache=e.target.checked;garde();filtres()};fil.querySelector('[data-s]').onclick=sans;
+ tous.forEach(p=>p.o.visible=visible(p)||st.sel===p.id)};
+const sans=()=>{const d=$('#sl');d.firstElementChild.innerHTML=`<button id="fs" style="position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:22px;box-shadow:0 1px 6px rgba(0,0,0,.3)" aria-label="Fermer">×</button><h2 id="slt">Sans adresse précise</h2><p style="color:var(--doux)">Ces posts ne donnent pas de lieu qu’on peut placer sur la carte.</p><ul style="margin-top:10px">${SANS.map(([n,s,c,a])=>`<li><b>${E(n)}</b><small>${E(s)} · <a href="https://www.instagram.com/p/${c}/">reel de @${E(a)}</a></small></li>`).join('')}</ul>`;d.hidden=false;$('#fs').focus();$('#fs').onclick=()=>{d.hidden=true};d.onclick=e=>{if(e.target===d)d.hidden=true}};
+
+// fiche
+const pan=$('#p');
+const fiche=()=>{const p=tous.find(q=>q.id===st.sel);if(!p)return;const[cn,cc]=CAT[p.c[0]],fin=p.fin?(fini(p)?`<p class="al">Terminé depuis le ${new Date(p.fin+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}.</p>`:`<p class="al ok">En cours jusqu’au ${new Date(p.fin+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}.</p>`):'';
+ const tabs=[['faire','À faire'],['infos','Infos'],['reels',p.r.length>1?'Les reels':'Le reel']];
+ const corps=st.tab==='faire'?`<ul>${p.f.map(([b,s])=>`<li><b>${E(b)}</b>${s?`<small>${E(s)}</small>`:''}</li>`).join('')}</ul>`:st.tab==='infos'?`<ul><li><b>Adresse</b><small>${E(p.a)}</small></li><li><b>Y aller</b><small>${E(p.m)}</small></li>${p.i.map(([b,s])=>`<li><b>${E(b)}</b><small>${E(s)}</small></li>`).join('')}</ul>`:`<ul>${p.r.map(([c,a])=>`<li><b>@${E(a)}</b><small><a href="https://www.instagram.com/p/${c}/">Voir le reel sur Instagram</a></small></li>`).join('')}</ul>`;
+ pan.innerHTML=`<div class="hau"><button id="fer" aria-label="Fermer la fiche">×</button></div><div class="ban${(window.PHOTOS||{})[p.id]?' ph':''}" style="background:${(window.PHOTOS||{})[p.id]?`linear-gradient(rgba(0,0,0,0) 35%,rgba(0,0,0,.65)),url(${PHOTOS[p.id]}),`:''}${cc}"><small>${p.c.map(k=>CAT[k][0]).join(' · ')}</small><b>Vu chez @${E(p.r[0][1])}</b></div><div class="co"><h2>${E(p.n)}</h2><p class="adr">${E(p.q)}${p.loin?' · à '+E(p.loin):''}</p><p class="ch">${E(p.ch)}</p>${fin}<div class="ong" role="tablist">${tabs.map(([k,n])=>`<button role="tab" data-t="${k}" aria-selected="${st.tab===k}">${n}</button>`).join('')}</div>${corps}<div class="go"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.a)}">Itinéraire</a><a href="https://www.instagram.com/p/${p.r[0][0]}/">Le reel</a></div><p class="note">Bâtiments : Volumes bâtis, Ville de Paris (licence ODbL).</p></div>`;
+ $('#fer').onclick=ferme;pan.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{st.tab=b.dataset.t;fiche()})};
+let vol=null;
+function ouvre(id){const p=tous.find(q=>q.id===id);st.sel=id;st.tab='faire';document.body.classList.add('ouv','fic');pan.hidden=false;fiche();taille();lab.forEach((e,i)=>e.setAttribute('aria-current',tous[i].id===id));filtres();
+ const t=new T.Vector3(p.x,0,p.z),dep=ctl.target.clone(),off=C.position.clone().sub(ctl.target),k=Math.min(1,1500/off.length()),fin=off.clone().multiplyScalar(k);vol={t0:performance.now(),dep,t,off,fin};pan.focus()}
+function ferme(){st.sel=null;document.body.classList.remove('ouv','fic');pan.hidden=true;lab.forEach(e=>e.setAttribute('aria-current',false));filtres();taille()}
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#sl').hidden)$('#sl').hidden=true;else if(st.sel)ferme()}});
+
+// rendu
+const v=new T.Vector3();
+function taille(){const w=box.clientWidth,h=box.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()}
+addEventListener('resize',taille);new ResizeObserver(taille).observe(box);taille();
+const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function etiquettes(){const w=box.clientWidth,h=box.clientHeight,pris=[],dist=C.position.distanceTo(ctl.target);
+ const ordre=tous.map((p,i)=>i).sort((a,b)=>(tous[b].id===st.sel)-(tous[a].id===st.sel));
+ ordre.forEach(i=>{const p=tous[i],e=lab[i];if(!p.o.visible){e.classList.add('cache');return}v.set(p.x,p.loin!==undefined?300:200,p.z).project(C);const x=(v.x+1)/2*w,y=(1-v.y)/2*h;if(v.z>1||x<-50||x>w+50||y<-20||y>h+20){e.classList.add('cache');return}
+  const ew=e.offsetWidth,eh=e.offsetHeight,r=[x-ew/2,y-eh-4,x+ew/2,y-4];if(p.id!==st.sel&&pris.some(q=>r[0]<q[2]+4&&r[2]>q[0]-4&&r[1]<q[3]+2&&r[3]>q[1]-2)){e.classList.add('cache');return}pris.push(r);e.classList.remove('cache');e.style.transform=`translate(${Math.round(r[0])}px,${Math.round(r[1])}px)`});
+ MON.forEach((m,i)=>{const e=mlab[i];v.set(m.x,m.h+30,m.z).project(C);const x=(v.x+1)/2*w,y=(1-v.y)/2*h,ew=e.offsetWidth,r=[x-ew/2,y-24,x+ew/2,y];if(dist>14000||v.z>1||pris.some(q=>r[0]<q[2]&&r[2]>q[0]&&r[1]<q[3]&&r[3]>q[1])){e.classList.add('cache');return}pris.push(r);e.classList.remove('cache');e.style.transform=`translate(${Math.round(r[0])}px,${Math.round(r[1])}px)`})}
+function boucle(t){requestAnimationFrame(boucle);if(vol){const k=calme?1:Math.min(1,(t-vol.t0)/700),e=k<.5?2*k*k:1-(-2*k+2)**2/2;ctl.target.lerpVectors(vol.dep,vol.t,e);C.position.copy(ctl.target).add(vol.off.clone().lerp(vol.fin,e));if(k>=1)vol=null}
+ ctl.update();PINS.forEach(b=>{const s=b.userData.id===st.sel?1.5:1;b.scale.setScalar(s)});R.render(S,C);etiquettes()}
+$('#th').onclick=()=>theme(st.th==='blanche'?'grise':'blanche');theme(TH[st.th]?st.th:'blanche');construit(()=>{filtres();$('#load').remove();requestAnimationFrame(boucle)});
+}
+
+</script>
+</body></html>
