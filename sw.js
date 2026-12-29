@@ -1,5 +1,5 @@
 // Hors ligne : pages et données prises en ligne si le réseau répond vite, sinon la dernière copie ; photos gardées une fois vues.
-const NOM='voyages-',C=NOM+'2',F=["./","index.html","manifest.webmanifest","icone-180.png","icone-192.png","gabarito-400.woff2","gabarito-600.woff2","gabarito-800.woff2","ajouts.js","donnees.js","dublin-carte.js","dublin-data.js","irlande-relief.js","japon-carte.js","japon-data.js","japon-relief.js","japon.js","paris-fusion.js","relief3d.js","terre.js","three.min.js"];
+const NOM='voyages-',C=NOM+'3',F=["./","index.html","manifest.webmanifest","icone-180.png","icone-192.png","gabarito-400.woff2","gabarito-600.woff2","gabarito-800.woff2","ajouts.js","donnees.js","dublin-carte.js","dublin-data.js","irlande-relief.js","japon-carte.js","japon-data.js","japon-relief.js","japon.js","paris-fusion.js","relief3d.js","terre.js","three.min.js"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith(NOM)&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);
