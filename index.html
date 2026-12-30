@@ -236,4 +236,15 @@ B.addEventListener('wheel',e=>{e.preventDefault();zo(Math.exp(e.deltaY*.0012))},
 $('#fil').addEventListener('input',reveil)}
 filtre();etiq()}
 </script><script src="paris-fusion.js"></script>
-<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script></body></html>
+<script>
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});
+// nouvelle version en ligne : l'appli se recharge seule, jamais quand une fiche est ouverte ou pendant la saisie
+{let vu=null,neuf=false;const F=["index.html","ajouts.js","donnees.js","dublin-data.js","japon-data.js","japon.js","relief3d.js","paris/index.html","paris/photos.js"];
+const occupe=()=>document.querySelector('dialog[open],#fiche:not([hidden]),#p:not([hidden]),#jp:not([hidden]),#mparis:not([hidden])')||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'');
+const recharge=()=>{if(neuf&&!document.hidden&&!occupe()){neuf=false;location.reload()}};
+const lit=async()=>{try{const r=await Promise.all(F.map(f=>fetch(f,{method:'HEAD',cache:'no-store'})));return r.every(x=>x.ok)?r.map(x=>x.headers.get('etag')||x.headers.get('last-modified')).join():null}catch(e){return null}};
+const voit=async()=>{if(document.hidden)return;const n=await lit();if(n){if(vu!==null&&n!==vu)neuf=true;vu=n}recharge()};
+if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='neuf'){neuf=true;recharge()}});
+document.addEventListener('click',()=>{if(neuf)setTimeout(recharge,1500)});
+voit();document.addEventListener('visibilitychange',voit)}
+</script></body></html>
