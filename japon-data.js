@@ -1,4 +1,4 @@
-// Japon : tout vient des 14 posts de la collection « Japon », vidéos écoutées une par une.
+// Japon : tout vient des 14 posts de la collection « Japon » et de 5 posts échangés avec Arthur.
 window.JAPON_DATA={
 // écran en relief 3D
 relief3d:"JP_RELIEF",vue3d:[137.3, 36.3, 150],reliefNeige:1800,vehicules:[{"t": "train", "c": "#2f63c9", "l": [[139.767, 35.681], [139.62, 35.51], [139.15, 35.26], [138.39, 34.97], [137.73, 34.7], [136.88, 35.17], [135.76, 34.99], [135.5, 34.73]]}, {"t": "bateau", "c": "#1b2a4a", "l": [[135.2, 34.66], [134.8, 34.55], [134.4, 34.45], [134.05, 34.37]]}],extras:[{"t": "phare", "lon": 139.86, "lat": 34.92}],reliefCases:190,reliefPas:250,reliefEx:6,nuages:14,pluie:0.35,decor:{"inari": "torii", "miyajima": "torii", "kyoto": "pagode", "osakajo": "chateaujp", "tokyo": "ville", "shibuya": "ville", "kamakura": "torii", "osaka": "ville", "magome": "pagode"},
@@ -58,7 +58,12 @@ lieux:[
  ch:'Le chef pêche au harpon tous les poissons qu’il sert.',
  dit:['Chaque matin, le chef et son père plongent au large d’Okinawa pour pêcher le poisson du jour.','La pêche du jour est exposée à l’entrée : tu sais exactement d’où vient ton poisson.','À goûter : tous les sashimis possibles, et le poisson frit beurre-sauce soja, le plat préféré du créateur.'],
  pr:'À Naha, sur l’île principale d’Okinawa. Il faut prendre l’avion depuis Tokyo ou Osaka.',
- r:[['DVxVqThkowj','islandcatchandcook']]}
+ r:[['DVxVqThkowj','islandcatchandcook']]},
+{"id": "gyoza", "ph": ["DOa8Y_iAYD3-1", "DOa8Y_iAYD3-2", "DOa8Y_iAYD3-3"], "n": "Gyozaclub Rocklee", "jp": "餃子倶楽部ロックリー", "reg": "Osaka", "lat": 34.7094, "lon": 135.5118, "sc": "cuisine", "j": 0.5, "ch": "Le meilleur resto de gyoza d’Osaka, dans le quartier de Tenma.", "dit": ["Une petite adresse cachée dans les ruelles de Tenma, sous les lanternes : un quartier de bars où les boissons sont aussi pas chères.", "Formule gyoza à volonté : ils arrivent par 6, et on recommande quand l’assiette est vide.", "Compte 2 500 à 4 000 yens par personne, plus 385 yens de couvert.", "Ouvert de 17 h à 23 h en semaine, et de 13 h à 23 h le week-end et les jours fériés."], "pr": "2-1-3 Ikedacho, Kita-ku, à 3 minutes à pied de la gare de Tenma. Le « à volonté » se réserve sur Tabelog. Vu avec Arthur.", "r": [["DOa8Y_iAYD3", "asukunavi.osaka_food"]]},
+{"id": "kamishikimi", "ph": ["DTpusigAaSh-2", "DTpusigAaSh-1"], "n": "Sanctuaire Kamishikimi Kumanoimasu", "jp": "上色見熊野座神社", "reg": "Kumamoto", "lat": 32.8185, "lon": 131.1606, "sc": "temple", "j": 0.5, "ch": "Un escalier de pierre et des toriis qui montent dans une forêt de cèdres.", "dit": ["Près d’Aso, dans le Kyushu : des lanternes de pierre bordent un long escalier couvert de mousse.", "Tout en haut, un rocher percé d’un grand trou, comme une porte dans la montagne."], "pr": "2619 Kamiiromi, Takamori, district d’Aso (Kumamoto). Il faut une voiture. Vu avec Arthur.", "r": [["DTpusigAaSh", "japan.no.1"]]},
+{"id": "nagabeta", "ph": ["DTpusigAaSh-4"], "n": "Nagabeta Kaishōro", "jp": "長部田海床路", "reg": "Kumamoto", "lat": 32.6915, "lon": 130.6065, "sc": "mer", "j": 0.5, "ch": "Une route et ses poteaux électriques qui s’enfoncent dans la mer.", "dit": ["À marée basse, on peut marcher sur la route au milieu de la baie.", "À marée haute, la route disparaît : il ne reste que la file de poteaux qui sortent de l’eau."], "pr": "3125-1 Sumiyoshi-machi, Uto (Kumamoto). Regarde les horaires des marées avant d’y aller. Vu avec Arthur.", "r": [["DTpusigAaSh", "japan.no.1"]]},
+{"id": "skycruising", "ph": ["DTpusigAaSh-6", "DTpusigAaSh-5", "DTpusigAaSh-4"], "n": "Okinawa Sky Cruising", "jp": "沖縄スカイクルージング", "reg": "Okinawa", "lat": 26.4973, "lon": 127.8536, "sc": "mer", "j": 0.5, "oki": 1, "ch": "Un tour en hélicoptère au-dessus de la mer turquoise d’Okinawa.", "dit": ["On survole la côte d’Onna et ses récifs, avec une vue sur l’eau transparente."], "pr": "Onna, sur l’île principale d’Okinawa (Instagram : @okinawa.skycruising). À coupler avec Aguncha si tu fais l’étape Okinawa. Vu avec Arthur.", "r": [["DTpusigAaSh", "japan.no.1"]]},
+{"id": "nachi", "ph": ["DTpusigAaSh-9", "DTpusigAaSh-7", "DTpusigAaSh-8"], "n": "Kumano Nachi Taisha et la cascade de Nachi", "jp": "熊野那智大社・那智の滝", "reg": "Wakayama", "lat": 33.6686, "lon": 135.8902, "sc": "temple", "j": 1, "ch": "Un grand sanctuaire juste à côté de la plus haute cascade du Japon.", "dit": ["La cascade de Nachi tombe de 133 m, en pleine forêt.", "On y monte par de vieux escaliers de pierre, puis on passe sous un torii avec la cascade derrière."], "pr": "1 Nachisan, Nachikatsuura (Wakayama), au sud de la péninsule de Kii. Vu avec Arthur.", "r": [["DTpusigAaSh", "japan.no.1"]]}
 ],
 iti:[
 {id:'premier',n:'Premier voyage',j:12,c:'#d3222a',
@@ -84,8 +89,7 @@ astuces:[
 {t:'Évite les hôtels capsules à Tokyo',x:'Ils coûtent souvent autour de 7 000 yens la nuit. Le créateur conseille le cybercafé Kaikatsu Club, environ 2 000 yens, avec glaces, mangas et Wi-Fi.',r:'DIWPyN9SxhW',u:'joshuainjapan_',k:'Dormir'},
 {t:'Traduire l’écrit à la main',x:'Google Traduction lit mieux les textes manuscrits. Apple Traduction explique le sens des plats locaux.',r:'DQLfN5PkQHC',u:'jasmineeleong',k:'Bouger'},
 {t:'Conduire : fais traduire ton permis',x:'Le permis international ne suffit pas pour un permis français : il faut ton permis original et sa traduction en japonais par la JAF, qui se demande en ligne. Indispensable pour Gifu, Ine, Wazuka et Dorokyō.',url:'https://jaf.or.jp/-/media/1/2590/2708/3096/pdf_info_french_202607_ippan_001.pdf',u:'JAF, fiche officielle en français',k:'Bouger',p:1},
-{t:'Vols intérieurs offerts ? Pas pour toi',x:'L’offre JAL de ton post ne vaut que pour les voyageurs de certains pays (États-Unis, Canada, Australie, Inde…). La France n’est pas dans la liste.',r:'DHESwQYoDNR',u:'japan.explores',k:'Bouger',p:1}
-],
+{t:'Vols intérieurs offerts ? Pas pour toi',x:'L’offre JAL de ton post ne vaut que pour les voyageurs de certains pays (États-Unis, Canada, Australie, Inde…). La France n’est pas dans la liste.',r:'DHESwQYoDNR',u:'japan.explores',k:'Bouger',p:1},{"t": "Dîne tôt", "x": "Les restaurants ferment souvent vers 21 h – 22 h. Mange assez tôt, et ose les petites adresses : ce sont souvent les meilleures. Vu avec Arthur.", "r": "C74T6vbqbuO", "u": "naholidays", "k": "Manger"},{"t": "Goûte l’onigiri okaka", "x": "La boulette de riz aux flocons de bonite séchée, un grand classique des konbinis. Vu avec Arthur.", "r": "DC_WQGHMiRx", "u": "illegalenvoyage", "k": "Manger"}],
 budget:{r:'DH5rrkXM9mL',u:'popsico_travel',l:[
  ['Un vrai repas','environ 5 €','« Excellent, avec des portions généreuses. »'],
  ['Un temple','2 à 3 €, ou gratuit','Certains points de vue coûtent 30 €, d’autres rien.'],
@@ -156,7 +160,7 @@ window.JAPON_DATA.villes=[['Tokyo',139.69,35.69,1],['Nagoya',136.91,35.18,0],['K
 window.JAPON_DATA.shinkansen=[[[139.77,35.68],[138.39,34.97],[136.88,35.17],[135.76,34.99],[135.5,34.73],[135.2,34.68],[133.92,34.67],[132.47,34.4],[130.88,33.89],[130.42,33.59]],[[139.77,35.68],[140.1,36.9],[140.87,38.27],[141.15,39.7],[140.73,40.83]],[[139.77,35.68],[138.6,36.0],[138.19,36.64],[137.2,36.7],[136.65,36.58]]];
 // ---- Préparer et sur place
 Object.assign(window.JAPON_DATA,{
-pays:'Japon',posts:14,devise:{s:'¥',nom:'yens',taux:185},
+pays:'Japon',posts:19,devise:{s:'¥',nom:'yens',taux:185},
 // moyennes habituelles par mois (max, min, jours de pluie) : ordres de grandeur
 climat:{
 tokyo:{n:'Tokyo',m:[[10,1,5],[10,2,6],[13,5,10],[19,10,10],[23,15,11],[26,19,13],[30,23,12],[31,24,9],[27,21,12],[22,15,11],[17,9,8],[12,4,5]]},
